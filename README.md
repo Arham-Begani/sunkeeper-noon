@@ -5,7 +5,7 @@
 <h3 align="center">Your sister was the sun for nine years. Tonight she fell.</h3>
 
 <p align="center">
-  <a href="https://github.com/Arham-Begani/sunkeeper-noon/releases/download/v5.0.0/sunkeeper-trailer.mp4">Full trailer · 2:20</a>　✦　<a href="media/SUNKEEPER-Noon-v5.mp4">Gameplay · 0:16</a>　✦　<a href="#play">Play</a>　✦　<a href="#the-star">The star</a>　✦　<a href="#six-districts">The city</a>　✦　<a href="#controls">Controls</a>　✦　<a href="#inside-the-game">Inside the game</a>
+  <strong><a href="https://sunkeeper-noon.arham-begu.chatgpt.site/">▶ Play in browser</a></strong>　✦　<a href="https://github.com/Arham-Begani/sunkeeper-noon/releases/download/v5.0.0/sunkeeper-trailer.mp4">Full trailer · 2:20</a>　✦　<a href="media/SUNKEEPER-Noon-v5.mp4">Gameplay · 0:16</a>　✦　<a href="#play">Setup</a>　✦　<a href="#the-star">The star</a>　✦　<a href="#six-districts">The city</a>　✦　<a href="#controls">Controls</a>　✦　<a href="#inside-the-game">Inside the game</a>
 </p>
 
 You are Tavi, a courier in a city that has forgotten how to get dark. Your little sister Iri has fallen out of the sky, exactly as young as you remember her. In your hand is the day she disappeared.
@@ -23,6 +23,8 @@ Open your fist and the street remembers, too.
 </p>
 
 ## Play
+
+**[Play SUNKEEPER online](https://sunkeeper-noon.arham-begu.chatgpt.site/)** in a WebGL 2 browser. No account or installation required.
 
 [Download the standalone game](https://github.com/Arham-Begani/sunkeeper-noon/releases/download/v5.0.0/SUNKEEPER.html) and open it in your browser, or [get the web build](https://github.com/Arham-Begani/sunkeeper-noon/releases/download/v5.0.0/SUNKEEPER-web.zip) to host it yourself.
 
