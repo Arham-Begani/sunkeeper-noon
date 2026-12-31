@@ -1,2 +1,0 @@
-# The names in the sun
-Expand the Borrowed Sun campaign in place. Preserve player movement, the brass cradle, the two pin routes and the choice at the bell. Add four playable districts between the garden and the Archive. Teach polarity through a forgiving gap, then require it in combat and a logic puzzle. Let players follow a riskier side path to recover erased people, carrying powers and testimony into the last encounter. Test simulation routes, checkpoint restore, switch states and both input schemes. Keep v2 available separately.
