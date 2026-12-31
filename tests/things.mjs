@@ -1,0 +1,9 @@
+// Loose things: do they come to rest, fall over, break, and go back when the light comes round? Needs a build. CHROME=/path/to/chrome node tests/things.mjs
+import {launch} from '../tools/play.mjs'
+const {p,errs,close}=await launch({w:480,h:270});let bad=0;const ok=(t,v,x='')=>{console.log(v?'ok  ':'FAIL',t,x);if(!v)bad++}
+await p.evaluate(async()=>{const g=SK.game;await g.stage.setQuality('low');await g.start(0,{awake:[],echoes:[],glide:true,at:{id:'x',pos:[0,0],done:['wake']}});for(const t of g.sim.trig)t.done=true;g.sim.star.mode='held';await go(.5);window.F=g.stage.phys})
+const rest=await p.evaluate(async()=>{for(const b of F.b)F.wake(b);await go(5);return [F.b.filter(b=>!b.sleep).length,F.b.filter(b=>b.lost).length,F.b.length]});ok('everything comes to rest',rest[0]<=2&&rest[1]===0,rest.join('/'))
+const push=await p.evaluate(async()=>{const g=SK.game,P=g.sim.p,b=F.b.find(b=>b.kind==='crate'),q=b.home.p;P.x=q.x-2.2;P.z=q.z;P.y=g.sim.top(P.x,P.z);g.input.poll=()=>({x:0,z:1,yaw:Math.PI/2});await go(.8);g.input.poll=()=>({x:0,z:0,yaw:0});await go(1);return b.p.distanceTo(q)});ok('walking into a crate moves it',push>.3,push.toFixed(2)+' m')
+const broke=await p.evaluate(async()=>{const g=SK.game,P=g.sim.p,b=F.b.find(b=>b.kind==='vase'&&!b.gone),q=b.home.p;window.W=b;P.x=q.x-3.4;P.z=q.z;P.y=g.sim.top(P.x,P.z);P.vx=P.vz=0;await go(.2);let i=0;g.input.poll=()=>({x:0,z:1,yaw:Math.PI/2,dash:i++===6});await go(1);g.input.poll=()=>({x:0,z:0,yaw:0});await go(1);return [b.gone,b.bits?.length]});ok('a dash breaks a vase',broke[0]===true,broke[1]+' pieces')
+const mend=await p.evaluate(async()=>{const g=SK.game;let i=0;g.input.poll=()=>({x:0,z:0,yaw:0,pulse:i++===0});await go(7);return [W.gone,W.p.distanceTo(W.home.p)]});ok('daylight puts it back together',!mend[0]&&mend[1]<.01)
+ok('no console errors',errs.length===0);await close();process.exit(bad?1:0)

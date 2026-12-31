@@ -1,0 +1,15 @@
+// Build a single private file for offline browser play. No external URLs.
+const fs=require('node:fs')
+const src=file=>fs.readFileSync('dist/'+file,'utf8')
+const asset=(file,mime)=>'data:'+mime+';base64,'+fs.readFileSync('dist/'+file).toString('base64')
+const part=(file,result)=>'(()=>{\n'+src(file).replace(/^import .*$/gm,'').replace(/^export /gm,'')+'\nreturn {'+result+'}\n})()'
+let worlds='const {World,dt,clamp,mix,dist,smooth,seals,contains,grounds}='+part('world.mjs','World,dt,clamp,mix,dist,smooth,seals,contains,grounds')
+let controls='const {Input,wire}='+part('input.mjs','Input,wire')
+let art='const {Stage}='+part('art.mjs','Stage')
+let game=src('game.mjs').replace(/^import .*$/gm,'').replace("'star.mp3'",()=>JSON.stringify(asset('star.mp3','audio/mpeg'))).replace("'./sky.webp'",()=>JSON.stringify(asset('sky.webp','image/webp'))).replace("fetch('./raster.wasm').then(r=>r.arrayBuffer())",()=> "Promise.resolve(Uint8Array.from(atob('"+fs.readFileSync('dist/raster.wasm').toString('base64')+"'), c=>c.charCodeAt(0)))")
+let js=[worlds,controls,art,game].join(';\n')
+new Function(js)
+if(/fetch\(|^import /m.test(js))throw Error('Unexpected network dependency')
+const page=src('index.html').replace('<script type="module" src="game.mjs"></script>',()=>'<script type="module">'+js+'</script>')
+fs.writeFileSync(process.argv[2]||'SUNKEEPER-Stitch-the-Sky.html',page)
+console.log('Offline build',Buffer.byteLength(page),'bytes')

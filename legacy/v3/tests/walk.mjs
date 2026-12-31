@@ -1,0 +1,51 @@
+import assert from 'node:assert/strict'
+import * as api from '../dist/world.mjs'
+assert.ok(api.World,'simulation required')
+const step=(g,n,k={})=>{for(let i=0;i<n;i++)g.step({...k,jump:k.jump&&!i,dash:k.dash&&!i,use:k.use&&!i})}
+const g=new api.World()
+step(g,60,{z:1})
+assert.ok(g.p.z>2&&g.p.z<5)
+step(g,10)
+assert.ok(g.action().includes('Seat'))
+step(g,300,{use:true})
+assert.equal(g.mode,1)
+assert.equal(g.star,0)
+step(g,1,{use:true});assert.equal(g.star,-1)
+step(g,1,{jump:true});step(g,28);assert.ok(g.p.y>1)
+step(g,200);assert.equal(g.p.y,0)
+step(g,220,{x:1});step(g,200)
+assert.ok(g.p.ground&&g.falls===1)
+let h=new api.World()
+step(h,45,{z:1,yaw:Math.PI/2});assert.ok(h.p.x>1.6&&Math.abs(h.p.z)<.1)
+step(h,22,{x:1,dash:true})
+assert.ok(h.p.x>4&&h.p.x<4.4,"stall collision")
+let dash=new api.World();step(dash,22,{z:1,dash:true});assert.ok(dash.p.z>3.7)
+console.log('Movement, jump, dash, fall, seat, recall, yaw passed')
+for(let side of [-1,1]){
+ let w=new api.World()
+ w.mode=1;w.passed=true;w.refresh();w.p={...w.p,x:0,z:36,ground:'archive'}
+ step(w,300,{use:true})
+ assert.equal(w.mode,2);assert.ok(Math.abs(w.p.x+11)<.01&&w.p.y===2)
+ step(w,1,{use:true})
+ if(side===1){step(w,300,{use:true});step(w,1,{use:true})}
+ assert.ok(Math.abs(w.p.x-side*11)<.01)
+ assert.equal(w.p.ground,'archive')
+ assert.equal(w.star,-1)
+}
+console.log('Both passenger routes passed')
+const ward=new api.World()
+ward.mode=2;ward.refresh()
+Object.assign(ward.p,{x:-11,y:2,z:65,ground:'west'})
+ward.last='west'
+step(ward,230,{z:1,jump:true});step(ward,70,{z:1,dash:true})
+assert.ok(!ward.boss,'Crown requires at least one pin')
+const bypass=new api.World()
+bypass.mode=2;bypass.refresh();bypass.last='west'
+Object.assign(bypass.p,{x:-11,y:2.1,z:74,vy:-2,ground:null})
+step(bypass,22)
+assert.ok(!bypass.boss&&bypass.p.z<70,'An unpinned crossing returns the courier safely')
+const guard=new api.World()
+guard.mode=1;guard.refresh()
+Object.assign(guard.p,{x:3.8,y:0,z:5,ground:'market'})
+step(guard,70,{z:1})
+assert.ok(guard.p.z<8,'Arch supports must be solid')
